@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=4 uid="uid://baryrjri64c3y"]
+
+[ext_resource type="Texture2D" uid="uid://ce40p37li00lo" path="res://assets/environment/background.png" id="1_f2txt"]
+[ext_resource type="PackedScene" uid="uid://b1pvyv0oxtqwp" path="res://node_2d.tscn" id="1_u52ul"]
+[ext_resource type="PackedScene" uid="uid://dwwj73c3poy7e" path="res://flower.tscn" id="3_1ainy"]
+[ext_resource type="PackedScene" uid="uid://cc7ou0bxm5hiu" path="res://player.tscn" id="4_n6hdu"]
+[ext_resource type="PackedScene" uid="uid://b7n1mmyfg4ey2" path="res://enemy.tscn" id="5_km5ld"]
+[ext_resource type="PackedScene" uid="uid://76fhoabl2x8f" path="res://hud.tscn" id="6_1ainy"]
+
+[node name="Level" type="Node2D"]
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Parallax2D"]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(200, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D/ParallaxLayer"]
+position = Vector2(594, 330)
+scale = Vector2(33.9375, 20)
+texture = ExtResource("1_f2txt")
+
+[node name="TileMapLayer" parent="." instance=ExtResource("1_u52ul")]
+tile_map_data = PackedByteArray("AAAAAAgABAAAAAAAAAABAAgABAAAAAAAAAACAAgABAAAAAAAAAADAAgABAAAAAAAAAAEAAgABAAAAAAAAAAFAAgABAAAAAAAAAAGAAgABAAAAAAAAAAHAAgABAAAAAAAAAAIAAgABAAAAAAAAAAJAAgABAAAAAAAAAAKAAgABAAAAAAAAAALAAgABAAAAAAAAAAMAAgABAAAAAAAAAANAAgABAAAAAAAAAAOAAgABAAAAAAAAAAPAAgABAAAAAAAAAAQAAgABAAAAAAAAAARAAgABAAAAAAAAAASAAcABAACAAAAAAATAAcABAAAAAAAAAAUAAcABAAAAAAAAAAVAAcABAAAAAAAAAAWAAcABAAAAAAAAAAXAAcABAADAAAAAAAYAAgABAAAAAAAAAAZAAgABAAAAAAAAAAaAAgABAAAAAAAAAAbAAgABAAAAAAAAAAcAAgABAAAAAAAAAAdAAgABAAAAAAAAAASAAgABAABAAAAAAATAAgABAABAAAAAAAUAAgABAABAAAAAAAVAAgABAABAAAAAAAWAAgABAABAAAAAAAXAAgABAABAAAAAAAeAAgABAAAAAAAAAAfAAgABAAAAAAAAAAgAAgABAAAAAAAAAAhAAgABAAAAAAAAAAiAAgABAAAAAAAAAAjAAgABAAAAAAAAAAkAAgABAAAAAAAAAAlAAgABAAAAAAAAAAQAAcAAAAAAAAAAQAZAAcAAAAAAAAAAQAeAAcAAAAAAAAAAQA=")
+
+[node name="Flower" parent="." instance=ExtResource("3_1ainy")]
+position = Vector2(1337, 420)
+
+[node name="Player" parent="." instance=ExtResource("4_n6hdu")]
+position = Vector2(383, 491)
+
+[node name="Enemy" parent="." instance=ExtResource("5_km5ld")]
+position = Vector2(720, 490)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("6_1ainy")]
+
+[connection signal="body_entered" from="TileMapLayer/Flower" to="TileMapLayer/Flower" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@67135" to="TileMapLayer/@Area2D@67135" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayer/@Area2D@67136" to="TileMapLayer/@Area2D@67136" method="_on_body_entered"]

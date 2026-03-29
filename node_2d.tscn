@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=4 uid="uid://b1pvyv0oxtqwp"]
+
+[ext_resource type="Texture2D" uid="uid://dqikc7hb8xi3f" path="res://GroundTiles.png" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://dwwj73c3poy7e" path="res://flower.tscn" id="2_0e48y"]
+[ext_resource type="PackedScene" uid="uid://kp6ny2pu2oix" path="res://flag.tscn" id="2_epypp"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0e48y"]
+resource_name = "flower"
+scenes/1/scene = ExtResource("2_0e48y")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_0hol4"]
+resource_name = "flag"
+scenes/1/scene = ExtResource("2_epypp")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wtcfe"]
+texture = ExtResource("1_wtcfe")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(32, -21.985523, -2.2304134, -0.95589256, -32, 32, 32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -23.707905, 0.5644722, -2.2578964, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_0e48y"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 5
+terrain_set_0/mode = 2
+terrain_set_0/terrain_0/name = "Ground 0"
+terrain_set_0/terrain_0/color = Color(0, 0.41960785, 0.105882354, 1)
+sources/4 = SubResource("TileSetAtlasSource_wtcfe")
+sources/0 = SubResource("TileSetScenesCollectionSource_0e48y")
+sources/1 = SubResource("TileSetScenesCollectionSource_0hol4")
+tile_proxies/coords_level = [[0, Vector2i(0, 0)], [4, Vector2i(0, 0)], [1, Vector2i(0, 0)], [4, Vector2i(1, 0)], [2, Vector2i(0, 0)], [4, Vector2i(2, 0)], [3, Vector2i(0, 0)], [4, Vector2i(3, 0)]]
+
+[node name="TileMapLayer" type="TileMapLayer"]
+tile_map_data = PackedByteArray("AAAAAAgABAAAAAAAAAABAAgABAAAAAAAAAACAAgABAAAAAAAAAADAAgABAAAAAAAAAAEAAgABAAAAAAAAAAFAAgABAAAAAAAAAAGAAgABAAAAAAAAAAHAAgABAAAAAAAAAAIAAgABAAAAAAAAAAJAAgABAAAAAAAAAAKAAgABAAAAAAAAAALAAgABAAAAAAAAAAMAAgABAAAAAAAAAANAAgABAAAAAAAAAAOAAgABAAAAAAAAAAPAAgABAAAAAAAAAAQAAgABAAAAAAAAAARAAgABAAAAAAAAAASAAcABAACAAAAAAATAAcABAAAAAAAAAAUAAcABAAAAAAAAAAVAAcABAAAAAAAAAAWAAcABAAAAAAAAAAXAAcABAADAAAAAAAYAAgABAAAAAAAAAAZAAgABAAAAAAAAAAaAAgABAAAAAAAAAAbAAgABAAAAAAAAAAcAAgABAAAAAAAAAAdAAgABAAAAAAAAAASAAgABAABAAAAAAATAAgABAABAAAAAAAUAAgABAABAAAAAAAVAAgABAABAAAAAAAWAAgABAABAAAAAAAXAAgABAABAAAAAAAeAAgABAAAAAAAAAAfAAgABAAAAAAAAAAgAAgABAAAAAAAAAAhAAgABAAAAAAAAAAiAAgABAAAAAAAAAAjAAgABAAAAAAAAAAkAAgABAAAAAAAAAAlAAgABAAAAAAAAAA=")
+tile_set = SubResource("TileSet_0e48y")

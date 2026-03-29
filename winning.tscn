@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://prpqw0pb6e1p"]
+
+[ext_resource type="Script" uid="uid://dme5git2ln8ke" path="res://winning.gd" id="1_23sm0"]
+[ext_resource type="Texture2D" uid="uid://bodkkqxqfw05r" path="res://assets/environment/Winning.png" id="1_o66lo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_23sm0"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_yy2vj"]
+font_size = 25
+
+[node name="Winning" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_left = 539.0
+offset_top = 166.0
+offset_right = 578.0
+offset_bottom = 206.0
+mouse_filter = 2
+script = ExtResource("1_23sm0")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_o66lo")
+
+[node name="Congrats" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.5
+offset_top = -34.5
+offset_right = 200.5
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Congratulations!"
+label_settings = SubResource("LabelSettings_23sm0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reset" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.5
+offset_top = 180.0
+offset_right = 82.5
+offset_bottom = 253.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Enter to reset
+"
+label_settings = SubResource("LabelSettings_yy2vj")
+horizontal_alignment = 1
